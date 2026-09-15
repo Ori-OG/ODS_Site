@@ -57,6 +57,17 @@ h1, h2, h3 {
 /* ------------------------
    GALLERY (only real custom piece)
 ------------------------ */
+.gallery-carousel {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.gallery-carousel .gallery-track {
+  flex: 1;
+  min-width: 0;
+}
+
 .gallery-track {
   display: flex;
   gap: 1rem;
@@ -79,6 +90,9 @@ h1, h2, h3 {
   cursor: pointer;
 }
 
+/* ------------------------
+  Footer (keep minimal)
+------------------------ */
 .footer {
   padding: 0.5rem 1rem; /* reduce drastically */
   min-height: 5vh;      /* use min-height, not height */

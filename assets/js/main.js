@@ -12,6 +12,8 @@ document.addEventListener('DOMContentLoaded', () => {
         container.innerHTML = html;
         window.scrollTo(0, 0);
         initGallery();
+        initGalleryPage();
+        initLandingGallery();
       });
   }
 
@@ -38,17 +40,64 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   // ------------------------
+  // GALLERY PAGE INIT
+  // ------------------------
+  function initGalleryPage() {
+  const grid = document.getElementById('gallery-grid');
+
+  if (!grid) return;
+
+  galleryImages.forEach(image => {
+    grid.innerHTML += `
+      <div class="column is-3">
+        <figure class="image">
+          <img src="${image}" alt="">
+        </figure>
+      </div>
+    `;
+  });
+  }
+  
+  // ------------------------
+  // GALLERY LANDING INIT
+  // ------------------------
+  function initLandingGallery() {
+    const track = document.getElementById('landing-gallery');
+
+    if (!track) return;
+
+    galleryImages.forEach(image => {
+      track.innerHTML += `
+        <figure class="gallery-item image">
+          <img src="${image}" alt="">
+        </figure>
+      `;
+    });
+  }
+
+  // ------------------------
   // GALLERY SCROLL
   // ------------------------
   function initGallery() {
     const track = document.querySelector('.gallery-track');
-    if (!track) return;
+    const leftButton = document.querySelector('.gallery-nav.left');
+    const rightButton = document.querySelector('.gallery-nav.right');
 
-    document.querySelector('.gallery-nav.left')?.onclick =
-      () => track.scrollBy({ left: -300, behavior: 'smooth' });
+    if (!track || !leftButton || !rightButton) return;
 
-    document.querySelector('.gallery-nav.right')?.onclick =
-      () => track.scrollBy({ left: 300, behavior: 'smooth' });
+    leftButton.onclick = () => {
+      track.scrollBy({
+        left: -300,
+        behavior: 'smooth'
+      });
+    };
+
+    rightButton.onclick = () => {
+      track.scrollBy({
+        left: 300,
+        behavior: 'smooth'
+      });
+    };
   }
 
   // ------------------------
