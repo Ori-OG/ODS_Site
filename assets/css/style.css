@@ -10,6 +10,10 @@
   --font-heading: 'Open Sans', sans-serif;
 }
 
+.navbar {
+  background-color: rgba(248, 249, 250, 1) !important;
+}
+
 /* ------------------------
    GLOBAL
 ------------------------ */
@@ -91,18 +95,31 @@ h1, h2, h3 {
 }
 
 /* ------------------------
-  Footer (keep minimal)
+   Footer (keep minimal)
 ------------------------ */
 .footer {
-  padding: 0.5rem 1rem; /* reduce drastically */
-  min-height: 5vh;      /* use min-height, not height */
+  padding: 0.5rem 1rem;
+  min-height: 8vh;
+  background-color: #f8f9fa;
+  border-top: 1px solid #ccc;
+  display: flex;              /* new */
+  align-items: center;        /* new */
 }
 
 .footer p {
   margin: 0;
   line-height: 1.2;
+  font-size: 0.75rem;
 }
 
 .footer small {
   font-size: 0.75rem;
+}
+
+.footer-columns .column:not(:last-child) {
+  border-right: 1px solid #ccc;
+}
+
+.footer-columns .column {
+  padding: 0.5rem;
 }

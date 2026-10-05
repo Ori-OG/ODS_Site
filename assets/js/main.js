@@ -14,7 +14,8 @@ document.addEventListener('DOMContentLoaded', () => {
         initGallery();
         initGalleryPage();
         initLandingGallery();
-        initContactForm()
+        initContactForm();
+        initDataFileLinks();
       });
   }
 
@@ -32,13 +33,17 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     }
 
-    document.querySelectorAll('[data-file]').forEach(link => {
-      link.onclick = (e) => {
-        e.preventDefault();
-        load(link.dataset.file);
-      };
-    });
-  };
+      initDataFileLinks();
+    };
+
+  function initDataFileLinks() {
+  document.querySelectorAll('[data-file]').forEach(link => {
+    link.onclick = (e) => {
+      e.preventDefault();
+      load(link.dataset.file);
+    };
+  });
+  }
 
   // ------------------------
   // GALLERY PAGE INIT
@@ -56,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </figure>
       </div>
     `;
-  });
+   });
   }
   
   // ------------------------
