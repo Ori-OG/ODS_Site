@@ -129,33 +129,33 @@
         CONTACT
       </h2>
 
-      <form>
+      <form id="contact-form">
         <div class="field">
           <label class="label">Name</label>
           <div class="control">
-            <input class="input" type="text" placeholder="Your name">
+            <input class="input" type="text" name="name" placeholder="Your name" required>
           </div>
         </div>
 
         <div class="field">
           <label class="label">Email</label>
           <div class="control">
-            <input class="input" type="email" placeholder="Your email">
+            <input class="input" type="email" name="email" placeholder="Your email" required>
           </div>
         </div>
 
         <div class="field">
           <label class="label">Message</label>
           <div class="control">
-            <textarea class="textarea" placeholder="Your message"></textarea>
+            <textarea class="textarea" name="message" placeholder="Your message" required></textarea>
           </div>
         </div>
 
         <div class="control has-text-centered mt-4">
-          <button class="button is-dark is-rounded">
-            Send
-          </button>
+          <button class="button is-dark is-rounded" type="submit">Send</button>
         </div>
+
+        <p id="contact-form-status" class="has-text-centered mt-3"></p>
       </form>
 
     </div>

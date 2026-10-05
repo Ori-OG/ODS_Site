@@ -1,29 +1,33 @@
 <section class="section">
   <div class="container">
     <h1 class="title">Contact</h1>
-    <p>Contact form or contact info goes here.</p>
-    <form>
-      <div class="field">
-        <label class="label">Name</label>
-        <div class="control">
-          <input class="input" type="text" placeholder="Your name">
-        </div>
-      </div>
-      <div class="field">
-        <label class="label">Email</label>
-        <div class="control">
-          <input class="input" type="email" placeholder="Your email">
-        </div>
-      </div>
-      <div class="field">
-        <label class="label">Message</label>
-        <div class="control">
-          <textarea class="textarea" placeholder="Your message"></textarea>
-        </div>
-      </div>
+  <form id="contact-form">
+    <div class="field">
+      <label class="label">Name</label>
       <div class="control">
-        <button class="button is-link">Send</button>
+        <input class="input" type="text" name="name" placeholder="Your name" required>
       </div>
-    </form>
+    </div>
+
+    <div class="field">
+      <label class="label">Email</label>
+      <div class="control">
+        <input class="input" type="email" name="email" placeholder="Your email" required>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label">Message</label>
+      <div class="control">
+        <textarea class="textarea" name="message" placeholder="Your message" required></textarea>
+      </div>
+    </div>
+
+    <div class="control has-text-centered mt-4">
+      <button class="button is-dark is-rounded" type="submit">Send</button>
+    </div>
+
+    <p id="contact-form-status" class="has-text-centered mt-3"></p>
+  </form>
   </div>
 </section>

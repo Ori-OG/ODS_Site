@@ -2,9 +2,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const container = document.getElementById('site-sections');
 
-  // ------------------------
-  // LOAD COMPONENT
-  // ------------------------
+// ------------------------
+// LOAD COMPONENT
+// ------------------------
   function load(file) {
     fetch(`components/${file}`)
       .then(res => res.text())
@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
         initGallery();
         initGalleryPage();
         initLandingGallery();
+        initContactForm()
       });
   }
 
@@ -120,3 +121,30 @@ document.addEventListener('DOMContentLoaded', () => {
   load('1_landing.html');
 
 });
+
+// ------------------------
+// CONTACT FORM HANDLER
+// ------------------------
+function initContactForm() {
+  const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzdtlr3Ldc13ffahtZXRQ-g8oH1Lj7WdSfbxNM-BPt0aWjWIwpPSNniOLMXcwwuo-6i/exec"; // paste your /exec URL here
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const status = document.getElementById('contact-form-status');
+    const data = new FormData(form);
+
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      body: data
+    })
+      .then(() => {
+        status.textContent = "Thanks — your message was sent!";
+        form.reset();
+      })
+      .catch(() => {
+        status.textContent = "Something went wrong. Please try again.";
+      });
+  });
+}
